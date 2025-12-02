@@ -30,11 +30,11 @@ const aiController = __webpack_require__(233);
 const { requireAuth } = __webpack_require__(78);
 const router = express.Router();
 
-router.post('/analyze-image', requireAuth, aiController.analyzeImage);
-router.post('/generate-outfits', requireAuth, aiController.generateOutfits);
-router.get('/trends', requireAuth, aiController.getTrends);
-router.post('/personalize', requireAuth, aiController.personalize);
-router.get('/style-match', requireAuth, aiController.getStyleMatch);
+router.post('/analyze-image', aiController.analyzeImage);
+router.post('/generate-outfits', aiController.generateOutfits);
+router.get('/trends', aiController.getTrends);
+router.post('/personalize', aiController.personalize);
+router.get('/style-match', aiController.getStyleMatch);
 
 module.exports = router;
 
@@ -57,14 +57,14 @@ const itemRoutes = __webpack_require__(792);
 const UserController = __webpack_require__(316);
 const { requireAuth } = __webpack_require__(78);
 
-router.get('/', requireAuth, UserController.getAllUsers);
-router.head('/:userId', requireAuth, UserController.checkUserExists);
-router.get('/:userId', requireAuth, UserController.getUser);
-router.post('/:userId', requireAuth, UserController.createUser);
-router.put('/:userId', requireAuth, UserController.updateUser);
-router.delete('/:userId', requireAuth, UserController.deleteUser);
-router.put('/:userId/preferences', requireAuth, UserController.updateUserPreferences);
-router.use('/:userId/items', requireAuth, itemRoutes);
+router.get('/', UserController.getAllUsers);
+router.head('/:userId', UserController.checkUserExists);
+router.get('/:userId', UserController.getUser);
+router.post('/:userId', UserController.createUser);
+router.put('/:userId', UserController.updateUser);
+router.delete('/:userId', UserController.deleteUser);
+router.put('/:userId/preferences', UserController.updateUserPreferences);
+router.use('/:userId/items', itemRoutes);
 
 module.exports = router;
 
@@ -3778,11 +3778,11 @@ const router = express.Router({ mergeParams: true });
 const OutfitController = __webpack_require__(708);
 const { requireAuth } = __webpack_require__(78);
 
-router.get('/', requireAuth, OutfitController.getAllOutfits);
-router.post('/', requireAuth, OutfitController.createOutfits);
-router.get('/:outfitId', requireAuth, OutfitController.getOutfit);
-router.put('/:outfitId', requireAuth, OutfitController.updateOutfit);
-router.delete('/:outfitId', requireAuth, OutfitController.deleteOutfit);
+router.get('/', OutfitController.getAllOutfits);
+router.post('/', OutfitController.createOutfits);
+router.get('/:outfitId', OutfitController.getOutfit);
+router.put('/:outfitId', OutfitController.updateOutfit);
+router.delete('/:outfitId', OutfitController.deleteOutfit);
 
 module.exports = router;
 
